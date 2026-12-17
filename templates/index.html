@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#070914">
+  <meta name="description" content="Uma contagem regressiva cósmica para a virada do ano, no horário de Brasília.">
+  <title>Contagem regressiva para o Ano Novo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/base.css') }}?v=1">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}?v=11">
+</head>
+<body>
+  <canvas id="sky" aria-hidden="true"></canvas>
+  <div class="grain" aria-hidden="true"></div>
+  <main class="page-shell" id="page-shell">
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="Contagem para o Ano Novo, início">
+        <span class="brand-mark" aria-hidden="true"><span></span></span>
+        <span>ANO NOVO</span>
+      </a>
+      <div class="clock-block">
+        <span class="clock-label"><span class="live-dot"></span> HORÁRIO DE BRASÍLIA</span>
+        <time id="brasilia-clock">--:--:--</time>
+      </div>
+    </header>
+
+    <section class="hero" aria-labelledby="headline">
+      <div class="eyebrow" id="phase-label"><span class="eyebrow-line"></span> CONTAGEM PARA <span id="target-year">----</span></div>
+      <h1 id="headline">O tempo<br><span>não espera.</span></h1>
+      <p class="intro" id="phase-message">Cada segundo nos aproxima de um novo começo.</p>
+      <div class="orbit-wrap" id="orbit-wrap" aria-hidden="true">
+        <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="orbit orbit-three"></div>
+        <div class="core"><span class="core-glow"></span><span class="core-center"></span></div>
+      </div>
+      <div class="countdown" id="countdown" role="timer" aria-live="off" aria-label="Tempo restante">
+        <div class="time-unit"><span class="time-value" id="days">000</span><span class="time-label">DIAS</span></div>
+        <span class="time-separator">:</span>
+        <div class="time-unit"><span class="time-value" id="hours">00</span><span class="time-label">HORAS</span></div>
+        <span class="time-separator">:</span>
+        <div class="time-unit"><span class="time-value" id="minutes">00</span><span class="time-label">MIN</span></div>
+        <span class="time-separator">:</span>
+        <div class="time-unit"><span class="time-value" id="seconds">00</span><span class="time-label">SEG</span></div>
+      </div>
+      <p class="total-seconds"><span class="total-dot"></span><span id="total-seconds">—</span> SEGUNDOS RESTANTES</p>
+      <div class="speed-indicator" id="speed-indicator" aria-live="polite"><span class="speed-icon" aria-hidden="true">↗</span><span id="speed-text">VELOCIDADE NORMAL</span></div>
+    </section>
+
+    <footer class="bottom-bar">
+      <p class="sound-note" id="sound-note">Toque em um botão para liberar o áudio.</p>
+      <div class="bottom-actions">
+        <button class="skip-button" id="skip-to-day31-button" type="button"><span class="skip-symbol" aria-hidden="true">ϟ</span><span id="skip-button-label">Pular para os 10 segundos</span></button>
+        <button class="accelerate-button" id="accelerate-button" type="button"><span class="button-symbol" aria-hidden="true">↗</span><span id="button-label">Acelerar</span></button>
+      </div>
+      <span class="footer-caption">CONTAGEM NO HORÁRIO DE BRASÍLIA</span>
+    </footer>
+  </main>
+
+  <div class="fireworks-overlay" id="fireworks-overlay" aria-hidden="true">
+    <div class="fireworks-copy">
+      <span class="phase-kicker">PREPARA O CORAÇÃO</span>
+      <h2>ANO<br><em>NOVOOOO!</em></h2>
+      <div class="fireworks-timer" id="fireworks-timer">02:00</div>
+      <p id="fireworks-message">O céu inteiro está esperando a virada.</p>
+    </div>
+  </div>
+
+  <div class="bite-overlay" id="bite-overlay" aria-hidden="true">
+    <img class="bite-gif" id="bite-gif" src="{{ url_for('static', filename='media/bite-the-dust.gif') }}" alt="GIF de Bite the Dust, Kira Yoshikage">
+  </div>
+
+  <div class="time-skip-overlay" id="time-skip-overlay" aria-hidden="true">
+    <div class="tear-space"></div>
+    <svg class="fracture-lines" viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true">
+      <path class="fracture-main" d="M515 -30 L477 80 535 145 462 222 527 293 455 360 518 423 443 497 505 556 463 626 532 696 476 755 521 826 469 904 510 1030" />
+      <path class="fracture-branch" d="M477 80 L390 120 348 188 265 215" />
+      <path class="fracture-branch" d="M390 120 L330 190 255 214 210 280 128 306 52 365 0 382" />
+      <path class="fracture-branch" d="M527 293 L625 322 685 390 770 402" />
+      <path class="fracture-branch" d="M625 322 L685 390 770 402 820 470 904 488 1000 550" />
+      <path class="fracture-branch" d="M443 497 L343 476 276 530 190 542" />
+      <path class="fracture-branch" d="M343 476 L276 530 190 542 128 610 70 645 0 650" />
+      <path class="fracture-branch" d="M505 556 L615 532 690 580 780 552 860 600 1000 610" />
+      <path class="fracture-branch" d="M532 696 L630 665 705 708 812 690" />
+      <path class="fracture-branch" d="M630 665 L705 708 812 690 892 742 1000 760" />
+      <path class="fracture-branch" d="M476 755 L385 802 320 866 240 881" />
+      <path class="fracture-branch" d="M385 802 L320 866 240 881 160 934 90 955 0 1000" />
+      <path class="fracture-progress fracture-stage-1" d="M500 500 L425 440 350 450 275 365 195 382 120 275 0 230" />
+      <path class="fracture-progress fracture-stage-2" d="M500 500 L575 435 650 455 730 365 815 382 905 270 1000 230" />
+      <path class="fracture-progress fracture-stage-3" d="M500 500 L420 520 350 590 260 575 190 660 95 680 0 745" />
+      <path class="fracture-progress fracture-stage-4" d="M500 500 L580 530 655 590 740 570 820 655 915 680 1000 745" />
+      <path class="fracture-progress fracture-stage-5" d="M500 500 L465 405 420 340 430 255 360 180 350 90 300 0" />
+      <path class="fracture-progress fracture-stage-6" d="M500 500 L540 405 590 335 575 245 650 175 665 85 715 0" />
+      <path class="fracture-progress fracture-stage-7" d="M500 500 L465 590 420 665 435 755 365 830 350 915 300 1000" />
+      <path class="fracture-progress fracture-stage-8" d="M500 500 L545 590 590 665 575 760 650 830 670 920 720 1000" />
+      <path class="fracture-progress fracture-stage-9" d="M500 500 L380 485 300 500 225 465 140 500 65 475 0 500" />
+      <path class="fracture-progress fracture-stage-10" d="M500 500 L620 515 700 495 780 535 860 500 935 525 1000 500" />
+    </svg>
+    <div class="rift-flash"></div>
+    <span class="rift-count" id="rift-count">00:00:00</span>
+  </div>
+
+  <div class="reset-overlay" id="reset-overlay" aria-hidden="true">
+    <div class="universe-scene" aria-hidden="true">
+      <div class="warp-stars warp-stars-a"></div>
+      <div class="warp-stars warp-stars-b"></div>
+      <div class="universe-galaxy"></div>
+      <div class="black-hole black-hole-a"><i></i></div>
+      <div class="black-hole black-hole-b"><i></i></div>
+      <div class="supernova supernova-a"></div>
+      <div class="supernova supernova-b"></div>
+      <div class="supernova supernova-c"></div>
+      <div class="spacetime-lens"></div>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <audio id="crucified-audio" preload="auto" loop><source src="{{ url_for('static', filename='audio/crucified.mp3') }}" type="audio/mpeg"></audio>
+  <audio id="heaven-audio" preload="auto"><source src="{{ url_for('static', filename='audio/made-in-heaven.mp3') }}" type="audio/mpeg"></audio>
+  <audio id="time-skip-audio" preload="auto"><source src="{{ url_for('static', filename='audio/time-skip.mp3') }}" type="audio/mpeg"></audio>
+  <audio id="bite-audio" preload="auto"><source src="{{ url_for('static', filename='audio/bite-the-dust.mp3') }}" type="audio/mpeg"></audio>
+  <audio id="king-crimson-audio" preload="auto"><source src="{{ url_for('static', filename='audio/king-crimson-deactivation.mp3') }}" type="audio/mpeg"></audio>
+  <script>window.INITIAL_STATE = {{ clock|tojson }};</script>
+  <script src="{{ url_for('static', filename='js/app.js') }}?v=15" defer></script>
+</body>
+</html>
